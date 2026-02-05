@@ -1,0 +1,583 @@
+/* CLEAN CLINICAL THEME - 2026 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #0f766e;
+    /* Teal 700 - Professional Medical Color */
+    --primary-hover: #115e59;
+    --secondary: #64748b;
+    /* Slate 500 */
+    --accent: #0ea5e9;
+    /* Sky 500 */
+    --bg-body: #f1f5f9;
+    /* Slate 100 - Soft Grey Background */
+    --surface: #ffffff;
+    --surface-1: #0f766e1a;
+    --text-main: #1e293b;
+    /* Slate 800 */
+    --text-muted: #94a3b8;
+    --border: #e2e8f0;
+    --border-1: #bec9d8;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.2s;
+}
+
+ul {
+    list-style: none;
+}
+
+/* LAYOUT CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 1. PROFESSIONAL HEADER (Fixed the vertical stacking issue) */
+.navbar {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.navbar .container {
+    display: flex;
+    /* FLEXBOX: Fixes the alignment */
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar .brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar ul {
+    display: flex;
+    /* FLEXBOX: Puts links in a row */
+    gap: 20px;
+}
+
+.navbar ul li a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--secondary);
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.navbar ul li a:hover {
+    color: var(--primary);
+    background-color: #f0fdfa;
+    /* Very light teal bg on hover */
+}
+
+/* Active State for Navbar Links */
+.navbar a.active-link {
+    color: var(--primary);
+    /* Blue color */
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary);
+    /* Underline effect */
+}
+
+/* Optional: Active State for Login Button */
+.navbar a.active-btn {
+    background-color: #0b5ed7;
+    /* Darker Blue */
+    border-color: #0a58ca;
+}
+
+/* 2. CARDS (Cleaner, Less "Boxy") */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    /* REMOVED: margin-bottom: 2rem; (This was pushing things too far apart) */
+    overflow: hidden;
+
+    /* CRITICAL FIX: Ensure card takes full width of its column wrapper */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    background: #fff;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Accent lines for headers instead of full blocks of color */
+.card-header.bg-primary {
+    border-left: 4px solid var(--primary);
+}
+
+.card-header.bg-dark {
+    border-left: 4px solid var(--secondary);
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* 3. BUTTONS (Refined) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-success {
+    background-color: #10b981;
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: #059669;
+}
+
+/* Dashboard Action Buttons (Grid style) */
+.btn-block {
+    width: 100%;
+    justify-content: flex-start;
+    /* Align text left */
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    margin-bottom: 10px;
+    padding: 1rem;
+    transition: all 0.2s;
+}
+
+.btn-block:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background-color: #f0fdfa;
+    transform: translateX(4px);
+    /* Slight slide effect */
+}
+
+.btn-block i {
+    color: var(--secondary);
+    /* Muted icons by default */
+    font-size: 1.1rem;
+}
+
+.btn-block:hover i {
+    color: var(--primary);
+}
+
+/* FORM INPUTS WITH ICONS INSIDE */
+.input-with-icon {
+    position: relative;
+    /* Essential for containing the absolute icon */
+    width: 100%;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    /* Distance from the left edge */
+    top: 50%;
+    /* Move down 50% */
+    transform: translateY(-50%);
+    /* Move back up half its height to center perfectly */
+    color: var(--secondary);
+    font-size: 1rem;
+    z-index: 10;
+    /* Ensure icon sits on top of the input background */
+    pointer-events: none;
+    /* Allows clicking through the icon to the input */
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    /* Left padding creates space so text doesn't hit the icon */
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+.input-with-icon input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+/* Ensure the icon changes color when input is focused (Optional Polish) */
+.input-with-icon input:focus+i,
+.input-with-icon:focus-within i {
+    color: var(--primary);
+}
+
+/* 5. TYPOGRAPHY */
+h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.025em;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.lead {
+    color: var(--secondary);
+    font-size: 1rem;
+    margin-top: 0.25rem;
+}
+
+/* TABLES */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.table th {
+    text-align: left;
+    padding: 1rem;
+    background: #f8fafc;
+    color: var(--secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+.table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+}
+
+.table tr:last-child td {
+    border-bottom: none;
+}
+
+/* DASHBOARD ACTION TILES */
+.action-grid {
+    display: grid;
+    /* This automatically creates columns that fit the space (min width 140px) */
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+}
+
+.action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    color: var(--text-main);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.action-card i {
+    font-size: 2rem;
+    /* Large Icon */
+    margin-bottom: 12px;
+    color: var(--primary);
+    /* Teal Color */
+    transition: transform 0.2s ease;
+}
+
+.action-card span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Hover Effects */
+.action-card:hover {
+    transform: translateY(-5px);
+    /* Moves up slightly */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary);
+    background-color: #f0fdfa;
+    /* Very light teal tint */
+}
+
+.action-card:hover i {
+    transform: scale(1.1);
+    /* Icon grows slightly */
+}
+
+/* =========================================
+   LOGIN PAGE STYLES (Modern Split)
+   ========================================= */
+.split-layout-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+    background-color: var(--bg-body);
+}
+
+.split-layout-card {
+    display: flex;
+    width: 100%;
+    max-width: 850px;
+    min-height: 480px;
+    max-height: 600px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.login-image-side {
+    flex: 1.1;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+}
+
+.login-image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(15, 118, 110, 0.4), rgba(0, 0, 0, 0.85));
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem;
+    z-index: 2;
+}
+
+.image-overlay h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.login-form-side {
+    flex: 0.9;
+    padding: 2rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.login-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    background-color: #f0fdfa;
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.8rem auto;
+    font-size: 1.2rem;
+}
+
+.login-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+/* INPUTS & DROPDOWNS WITH ICONS INSIDE */
+.input-with-icon {
+    position: relative;
+    width: 100%;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--secondary);
+    font-size: 1rem;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* APPLIES TO BOTH INPUTS AND SELECT DROPDOWNS */
+.input-with-icon input,
+.input-with-icon select {
+    width: 100%;
+    padding: 12px 40px 12px 45px;
+    /* Left padding 45px makes room for icon */
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    background-color: #fff;
+    height: 48px;
+    /* Enforces consistent height */
+
+    /* Optional: Makes dropdown look cleaner on some browsers */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    /* Re-add the dropdown arrow on the right */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+.input-with-icon input:focus,
+.input-with-icon select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.input-with-icon input:focus+i,
+.input-with-icon select:focus+i {
+    color: var(--primary);
+}
+
+/* =========================================
+   6. ANALYTICS & KPI DASHBOARD
+   ========================================= */
+
+/* KPI Card Base */
+.card-kpi {
+    background: var(--surface);
+    display: flex;
+    border: 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    /* Softer shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-kpi:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* Left Border Accents for KPI Cards */
+.border-left-info {
+    border-left: 4px solid #0ea5e9 !important;
+}
+
+.border-left-success {
+    border-left: 4px solid #10b981 !important;
+}
+
+.border-left-warning {
+    border-left: 4px solid #f59e0b !important;
+}
+
+/* Large Icon Circle for Dashboard */
+.icon-circle-lg {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 1rem;
+}
+
+/* Icon Circle Color Variations */
+.icon-circle-info {
+    background-color: #e0f2fe;
+    color: #0ea5e9;
+}
+
+.icon-circle-success {
+    background-color: #d1fae5;
+    color: #10b981;
+}
+
+.icon-circle-warning {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+/* Chart Container Customizations */
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+}
