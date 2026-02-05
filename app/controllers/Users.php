@@ -19,7 +19,7 @@ class Users extends Controller {
             ];
 
             // Dummy Login Logic for now
-            if($data['email'] == 'markangelovdomingo10@gmail.com' && $data['password'] == '123456'){
+            if($data['email'] == 'example@gmail.com' && $data['password'] == '123456'){
                 // Create Session
                 $_SESSION['user_id'] = 1;
                 $_SESSION['user_email'] = $data['email'];
@@ -58,4 +58,5 @@ class Users extends Controller {
         // === SECURITY FIX: USE THE SECRET CODE (auth_usr) ===
         redirect('auth_usr/login');
     }
+
 }
